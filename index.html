@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Industrial AI Health Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f6f9; margin: 30px; }
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        button { background: #007bff; color: white; border: none; padding: 12px 20px; border-radius: 6px; cursor: pointer; font-size: 14px;}
+        .status-badge { display: inline-block; padding: 6px 12px; border-radius: 20px; font-weight: bold; }
+        .danger { background: #f8d7da; color: #721c24; }
+        .safe { background: #d4edda; color: #155724; }
+    </style>
+</head>
+<body>
+
+    <h2>🏭 Real-Time Plant Asset Health Dashboard</h2>
+    
+    <div class="grid">
+        <div class="card">
+            <h3>🎛️ IoT Sensor Simulation Transmitter</h3>
+            <p>Trigger telemetry bursts into the backend processing networks manually to test AI classifications.</p>
+            <button onclick="sendTelemetry(68.5, 2.4, 180)">Transmit Normal Flight Conditions</button>
+            <button style="background: #dc3545;" onclick="sendTelemetry(94.2, 7.1, 890)">Transmit Critical Stress Faults</button>
+        </div>
+
+        <div class="card" id="alertDisplay">
+            <h3>🤖 Real-Time ML System Assessment</h3>
+            <p>Awaiting payload transmissions...</p>
+        </div>
+    </div>
+
+    <script>
+        async function sendTelemetry(temp, vib, hours) {
+            const payload = {
+                equipmentId: "TURBINE-003",
+                temperature: temp,
+                vibration: vib,
+                operationalHours: hours
+            };
+
+            try {
+                const response = await fetch('http://localhost:8080/api/telemetry/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await response.json();
+                
+                // Update UI based on AI inference return codes
+                const badgeClass = data.failureRisk ? 'danger' : 'safe';
+                const statusText = data.failureRisk ? 'CRITICAL RISK: Schedule Overhaul' : 'NOMINAL EXECUTION STATUS';
+                
+                document.getElementById('alertDisplay').innerHTML = `
+                    <h3>🤖 Real-Time ML System Assessment</h3>
+                    <p><strong>Asset Track Tag:</strong> ${data.equipmentId}</p>
+                    <p><strong>Failure Probability Rating:</strong> ${(data.failureProbability * 100).toFixed(2)}%</p>
+                    <div class="status-badge ${badgeClass}">${statusText}</div>
+                `;
+            } catch (err) {
+                console.error("Network interface communication timeout error: ", err);
+            }
+        }
+    </script>
+</body>
+</html>
