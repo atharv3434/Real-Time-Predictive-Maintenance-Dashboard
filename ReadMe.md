@@ -38,27 +38,6 @@ Data Layer: H2 In-Memory Database (configured for zero-setup local profiling) / 
 
 User Interface: HTML5, CSS3, Modern ES6 JavaScript
 
-predictive-maintenance-system/
-├── ai-engine/                  # Python Machine Learning Microservice
-│   ├── src/
-│   │   ├── __init__.py
-│   │   ├── app.py              # FastAPI application server routing
-│   │   └── model_predictor.py  # Random Forest inference engine & bootstrapping
-│   ├── requirements.txt        # Python external dependencies
-│   └── Dockerfile              # AI engine container deployment config
-├── backend-orchestrator/       # Java Enterprise Service Gateway
-│   ├── src/main/java/com/system/
-│   │   ├── Application.java    # Spring Boot Main Entrypoint
-│   │   ├── controller/         # REST API Routing Endpoints
-│   │   ├── entity/             # Relational Database Hibernate Models
-│   │   ├── repository/         # JPA Data Abstraction Interfaces
-│   │   └── service/            # Core Business Logic Execution
-│   ├── pom.xml                 # Maven Dependency Management
-│   └── Dockerfile              # Java core environment configuration
-├── frontend-dashboard/         # Client presentation web interface
-│   └── index.html              # Dynamic telemetry display UI
-└── README.md                   # System documentation
-
 
 🏃 Getting Started & Local Setup
 📋 Prerequisites
